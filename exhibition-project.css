@@ -1,0 +1,70 @@
+/* Present the existing project viewers on the same paper, type and ink. */
+.exhibition :is(.video-collection-content, .asset-viewer, .video-collection-viewer) {
+  background: var(--paper);
+  color: var(--ink);
+}
+.exhibition :is(.video-collection-viewer, .asset-viewer) { border-radius: 3px; }
+.exhibition :is(.video-collection-viewer, .asset-viewer)::backdrop {
+  background: rgb(24 56 92 / 49%);
+}
+.exhibition .video-collection-close {
+  min-height: 38px;
+  border: 1px solid var(--gallery-line);
+  border-radius: 2px;
+  background: var(--paper);
+  color: var(--navy);
+}
+.exhibition .video-collection-close:hover { border-color: var(--porcelain); }
+
+.exhibition[data-exhibition="case"] main > header h1,
+.exhibition[data-exhibition="video"] main > header h1,
+.exhibition .video-collection-content h1 {
+  color: var(--navy);
+  overflow-wrap: anywhere;
+}
+.exhibition :is(main > header p, .video-collection-content header p) {
+  color: var(--gallery-quiet);
+}
+.exhibition :is(.project-back, main > a:first-child, .project-end) a,
+.exhibition[data-exhibition="video"] main > a:first-child,
+.exhibition .video-collection-content main > a:first-child {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+  text-decoration-color: var(--gallery-line);
+}
+
+.exhibition[data-exhibition="video"] .panel,
+.exhibition .video-collection-content .panel {
+  padding-inline: 0;
+  border: 0;
+  border-top: 1px solid var(--gallery-line);
+  border-radius: 0;
+  background: none;
+}
+.exhibition[data-exhibition="video"] .asset,
+.exhibition .video-collection-content .asset {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.exhibition[data-exhibition="video"] .asset figcaption,
+.exhibition .video-collection-content .asset figcaption { padding-inline: 0; }
+.exhibition[data-exhibition="video"] .asset img,
+.exhibition .video-collection-content .asset img { background: rgb(185 205 224 / 11%); }
+.exhibition :is(.asset h3, .asset-group > h3, .panel > h2) { color: var(--navy); }
+
+.exhibition .watch-button {
+  border: 1px solid var(--gallery-line);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--navy);
+}
+.exhibition .watch-button:hover { border-color: var(--porcelain); }
+.exhibition :is(.viewer-arrow, .video-arrow, .asset-switch) { line-height: 1; }
+.exhibition .viewer-arrow {
+  border-color: var(--gallery-line);
+  border-radius: 3px;
+  background: var(--paper);
+  color: var(--navy);
+}
+.exhibition .viewer-arrow:hover { border-color: var(--porcelain); background: var(--surface); }

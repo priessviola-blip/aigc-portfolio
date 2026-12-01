@@ -7,82 +7,20 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&amp;family=Noto+Serif+SC:wght@600;700&amp;display=swap">
 <link rel="stylesheet" href="../site-navigation.css">
 
-<style>
-:root { --blue: var(--navy); }
-* { box-sizing:border-box; }
-body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.75 system-ui,"Microsoft YaHei",sans-serif; }
-h1,h2,h3,p,ul,ol,figure { margin:0; }
-h1,h2,h3 { font-family:var(--serif); line-height:1.22; font-weight:600; }
-h1,h2 { font-size:clamp(34px,5vw,72px); }
-h3 { font-size:clamp(20px,2vw,27px); }
-a { color:var(--blue); }
-a:focus-visible { outline:2px solid #1d4fbf; outline-offset:4px; }
-.wrap { max-width:1360px; margin-inline:auto; padding-inline:clamp(20px,5vw,72px); }
-.about-tabs { display:flex; flex-wrap:wrap; gap:10px 24px; padding-block:12px; border-bottom:1px solid var(--line); }
-.about-tabs a { font-size:14px; text-underline-offset:5px; }
-.about-hero { display:grid; grid-template-columns:minmax(0,4fr) minmax(0,5fr); gap:clamp(28px,7vw,96px); align-items:center; padding-block:clamp(26px,5vw,70px); }
-.about-portrait { overflow:hidden; background:#e3ad50; border-radius:4px 4px 32px 4px; }
-.about-portrait img { display:block; width:100%; height:auto; }
-.about-lead { margin-top:14px; color:var(--blue); font:600 clamp(17px,2vw,24px)/1.6 var(--serif); }
-.about-copy { max-width:40em; margin-top:16px; color:var(--muted); }
-.about-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:26px; }
-.about-actions a { display:inline-flex; min-height:44px; align-items:center; padding:6px 20px; border:1px solid var(--blue); border-radius:4px; color:var(--blue); text-decoration:none; }
-.about-actions a:first-child { background:var(--blue); color:#fff; }
-.about-actions a:hover { box-shadow:0 0 0 2px #315b8d32; }
-.about-section { padding-block:clamp(48px,8vw,112px); }
-.skills-section { background:#f3f8fd; }
-.section-heading { max-width:650px; margin-inline:auto; text-align:center; margin-bottom:clamp(24px,5vw,58px); }
-.section-heading p { margin-top:12px; color:var(--muted); }
-.skills-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
-.skill,.experience-card { padding:clamp(20px,3.5vw,42px); border:1px solid var(--line); border-radius:12px; background:#ffffff; }
-.skill p,.experience-card p { margin-top:12px; color:var(--muted); }
-.skill-tags { display:flex; flex-wrap:wrap; gap:7px; list-style:none; padding:0; margin-top:16px; }
-.skill-tags li { border-radius:999px; background:#edf6ff; color:#29496c; padding:3px 11px; font-size:13px; }
-.timeline { list-style:none; padding:0; position:relative; display:grid; gap:22px; }
-.timeline::before { content:""; position:absolute; inset-block:0; left:50%; width:1px; background:#a6b7ca; }
-.timeline li { width:calc(50% - 24px); position:relative; }
-.timeline li:nth-child(odd) { margin-left:auto; }
-.timeline li::before { content:""; position:absolute; top:32px; right:-30px; width:11px; height:11px; border-radius:50%; background:var(--blue); outline:4px solid var(--paper); }
-.timeline li:nth-child(odd)::before { left:-29px; right:auto; }
-.experience-card .date { margin:0 0 10px; color:var(--blue); font-size:14px; }
-.experience-actions { justify-content:center; }
-.work-experience { max-width:1060px; margin-inline:auto; }
-.work-experience .experience-card { border-top:3px solid var(--blue); }
-.experience-role { font-size:19px; }
-.work-details { margin:24px 0 0; padding-left:22px; display:grid; gap:18px; }
-.work-details li::marker { color:var(--blue); }
-.work-details strong { color:var(--blue); }
-.work-details p { margin-top:4px; }
-.education-summary { margin-top:26px; padding:24px 0; border-bottom:1px solid var(--line); }
-.education-summary h3 { font-size:20px; margin-bottom:10px; }
-.education-summary p { color:var(--muted); }
-.education-summary .date { font-size:14px; margin-top:4px; }
-.skill { display:flex; flex-direction:column; }
-.skill .skill-tags { margin-top:auto; padding-top:20px; }
-.skill-tags li { overflow-wrap:anywhere; }
-@media(max-width:740px) {
-  .about-hero,.skills-grid { grid-template-columns:1fr; }
-  .about-portrait { width:min(76%,380px); }
-  .timeline { padding-left:20px; }
-  .timeline::before { left:5px; }
-  .timeline li { width:auto; margin-left:0; }
-  .timeline li:nth-child(odd) { margin-left:0; }
-  .timeline li::before,.timeline li:nth-child(odd)::before { left:-20px; right:auto; }
-}
-</style>
-<style>
-  @media (prefers-reduced-motion: no-preference) {
-    html { scroll-behavior: smooth; }
-    body > .hero > .stage, body > main { animation: content-arrive .28s ease-out both; }
-    @keyframes content-arrive {
-      from { opacity: .88; }
-      to { opacity: 1; }
-    }
+<link rel="stylesheet" href="../exhibition.css?v=20261201-gallery">
+<link rel="stylesheet" href="./exhibition-about.css?v=20261201-gallery">
+<link rel="stylesheet" href="../exhibition-motion.css?v=20261201-gallery">
+<script defer src="../exhibition-motion.js?v=20261201-gallery"></script>
+<script>
+  // The browser can cancel snapshots if motion settings or the viewport change.
+  for (const name of ['pageswap', 'pagereveal']) {
+    addEventListener(name, ({ viewTransition }) => {
+      viewTransition?.ready.catch(() => {});
+    });
   }
-</style>
-
+</script>
 </head>
-<body>
+<body class="exhibition" data-exhibition="about">
 
 
 <header class="site-header">
@@ -91,27 +29,28 @@ a:focus-visible { outline:2px solid #1d4fbf; outline-offset:4px; }
     <button class="menu-toggle" type="button" aria-controls="home-menu" aria-expanded="false">菜单</button>
     <ul id="home-menu">
       <li><a href="../index.html">首页</a></li>
-      <li><a href="./portfolio-desktop.html?v=20261201-view">作品</a></li>
+      <li><a href="./portfolio-desktop.html?v=20261201-gallery">作品</a></li>
       <li><a href="./about.html" aria-current="page">关于我</a></li>
-      <li><a class="contact" href="./portfolio-desktop.html?v=20261201-view#contact-section">联系我</a></li>
+      <li><a class="contact" href="./portfolio-desktop.html?v=20261201-gallery#contact-section">联系我</a></li>
     </ul>
   </nav>
 </header>
 <main>
-  <div class="wrap"><nav class="about-tabs" aria-label="关于我页面章节"><a href="#profile">个人介绍</a><a href="#experience">工作与学习经历</a><a href="#skills">技能专长</a></nav></div>
-  <section class="about-hero wrap" id="profile" aria-labelledby="about-title">
+  <div class="gallery-shell"><nav class="about-tabs" aria-label="关于我页面章节"><a href="#profile">个人介绍</a><a href="#experience">工作与学习经历</a><a href="#skills">技能专长</a></nav></div>
+  <section class="about-hero gallery-shell" id="profile" aria-labelledby="about-title">
     <figure class="about-portrait"><img src="./profile-photo.png" alt="李连凯的个人照片" width="1024" height="1536" fetchpriority="high"></figure>
     <div>
-      <h1 id="about-title">你好，我是李连凯</h1>
+      <p class="gallery-kicker" lang="en">PROFILE</p>
+      <h1 class="gallery-title" id="about-title">你好，我是李连凯</h1>
       <p class="about-lead">AIGC 内容制作师</p>
       <p class="about-copy">我本科毕业于山西工程科技职业大学，具备 AIGC 视觉创作与视频内容制作经验，能够独立完成多类型 AI 视觉内容创作。</p>
       <p class="about-copy">我参与商业广告、品牌宣传片及短视频制作，熟悉从创意策划、脚本拆解和分镜，到画面生成、剪辑与后期交付的流程。</p>
-      <div class="about-actions"><a href="./portfolio-desktop.html?v=20261201-view">查看作品</a><a href="./portfolio-desktop.html?v=20261201-view#contact-section">联系我</a></div>
+      <div class="about-actions"><a class="gallery-text-link" href="./portfolio-desktop.html?v=20261201-gallery">查看作品</a><a class="gallery-text-link" href="./portfolio-desktop.html?v=20261201-gallery#contact-section">联系我</a></div>
     </div>
   </section>
-  <section class="about-section wrap" id="experience" aria-labelledby="experience-title">
-    <div class="section-heading"><h2 id="experience-title">工作与学习经历</h2><p>参与商业广告、品牌宣传片与短视频的 AIGC 内容制作。</p></div>
-    <div class="work-experience">
+  <section class="about-section gallery-shell" id="experience" aria-labelledby="experience-title">
+    <div class="section-heading"><div><p class="gallery-kicker" lang="en">EXPERIENCE</p><h2 id="experience-title">工作与学习经历</h2></div><p>参与商业广告、品牌宣传片与短视频的 AIGC 内容制作。</p></div>
+    <div class="work-experience" data-scroll-reveal>
       <article class="experience-card">
         <p class="date"><time datetime="2025-11">2025.11</time>–<time datetime="2026-12">2026.12</time></p>
         <h3>联梦跳悦文化传媒（北京）有限公司</h3>
@@ -132,16 +71,16 @@ a:focus-visible { outline:2px solid #1d4fbf; outline-offset:4px; }
         <p class="date"><time datetime="2022-09">2022.09</time>–<time datetime="2026-06">2026.06</time></p>
       </aside>
     </div>
-    <div class="about-actions experience-actions"><a href="./resume.docx?v=20261201" download="个人简历.docx">个人简历</a><a href="./portfolio-desktop.html?v=20261201-view#contact-section">联系我</a></div>
+    <div class="about-actions experience-actions"><a class="gallery-text-link" href="./resume.docx?v=20261201" download="个人简历.docx">个人简历</a><a class="gallery-text-link" href="./portfolio-desktop.html?v=20261201-gallery#contact-section">联系我</a></div>
   </section>
   <section class="about-section skills-section" id="skills" aria-labelledby="skills-title">
-    <div class="wrap">
-      <div class="section-heading"><h2 id="skills-title">技能专长</h2><p>从创意策划与分镜，到视觉生成、视频制作与后期交付。</p></div>
+    <div class="gallery-shell">
+      <div class="section-heading"><div><p class="gallery-kicker" lang="en">SKILLS</p><h2 id="skills-title">技能专长</h2></div><p>从创意策划与分镜，到视觉生成、视频制作与后期交付。</p></div>
       <div class="skills-grid">
-        <article class="skill"><h3>创意策划与分镜</h3><p>根据项目需求拆解脚本，梳理叙事逻辑、节奏与信息层级；定制整套视觉方案，确定画面风格、色调、氛围；完成分镜绘制、镜头构图设计、运镜规划、画面转场以及首尾帧定稿，适配短视频、信息流广告、短剧等不同项目。</p><ul class="skill-tags"><li>脚本拆解</li><li>视觉方案</li><li>分镜设计</li><li>运镜规划</li><li>首尾帧设计</li></ul></article>
-        <article class="skill"><h3>视频剪辑与动态视觉</h3><p>独立完成视频粗剪、精剪、调色、音频混音、画面修复、字幕包装与全流程后期优化；熟练制作 MG 信息动画、动态图形、转场特效、画面合成，可实现实拍素材、AI 生成素材混合剪辑，把控成片节奏与观感。</p><ul class="skill-tags"><li>Premiere Pro</li><li>剪映</li><li>DaVinci Resolve</li><li>After Effects</li><li>MG 动画</li><li>音频混音</li><li>画面修复</li></ul></article>
-        <article class="skill"><h3>平面设计与视觉素材</h3><p>运用平面设计软件与 AI 图像生成工具，完成角色立绘、场景背景、道具、产品图、海报封面等素材的绘制、修图、排版优化；统一素材画风、光影、比例，为视频、短剧项目提供成套可用视觉资产。</p><ul class="skill-tags"><li>Photoshop</li><li>Illustrator</li><li>图生图</li><li>角色资产绘制</li><li>场景 / 道具设计</li><li>素材修图与统一画风</li></ul></article>
-        <article class="skill"><h3>生成式 AI 与工作流</h3><p>搭建稳定可控的 AI 图像、AI 视频本地 / 云端工作流；熟练模型选型、LoRA 训练与调用、ControlNet 姿态 / 构图 / 线稿控制；精通提示词工程、负面提示词优化，保障角色五官、服饰、画风一致性，保证镜头之间画面连贯，解决 AI 生成画面闪烁、人物变形等问题，产出适配后期的视频素材。</p><ul class="skill-tags"><li>GPT</li><li>LibTV</li><li>ComfyUI</li><li>海螺 AI</li><li>即梦 AI</li><li>AI 视频生成</li><li>LoRA 配置</li><li>ControlNet</li><li>提示词工程</li><li>角色一致性控制</li></ul></article>
+        <article class="skill" data-scroll-reveal><h3>创意策划与分镜</h3><p>根据项目需求拆解脚本，梳理叙事逻辑、节奏与信息层级；定制整套视觉方案，确定画面风格、色调、氛围；完成分镜绘制、镜头构图设计、运镜规划、画面转场以及首尾帧定稿，适配短视频、信息流广告、短剧等不同项目。</p><ul class="skill-tags"><li>脚本拆解</li><li>视觉方案</li><li>分镜设计</li><li>运镜规划</li><li>首尾帧设计</li></ul></article>
+        <article class="skill" data-scroll-reveal><h3>视频剪辑与动态视觉</h3><p>独立完成视频粗剪、精剪、调色、音频混音、画面修复、字幕包装与全流程后期优化；熟练制作 MG 信息动画、动态图形、转场特效、画面合成，可实现实拍素材、AI 生成素材混合剪辑，把控成片节奏与观感。</p><ul class="skill-tags"><li>Premiere Pro</li><li>剪映</li><li>DaVinci Resolve</li><li>After Effects</li><li>MG 动画</li><li>音频混音</li><li>画面修复</li></ul></article>
+        <article class="skill" data-scroll-reveal><h3>平面设计与视觉素材</h3><p>运用平面设计软件与 AI 图像生成工具，完成角色立绘、场景背景、道具、产品图、海报封面等素材的绘制、修图、排版优化；统一素材画风、光影、比例，为视频、短剧项目提供成套可用视觉资产。</p><ul class="skill-tags"><li>Photoshop</li><li>Illustrator</li><li>图生图</li><li>角色资产绘制</li><li>场景 / 道具设计</li><li>素材修图与统一画风</li></ul></article>
+        <article class="skill" data-scroll-reveal><h3>生成式 AI 与工作流</h3><p>搭建稳定可控的 AI 图像、AI 视频本地 / 云端工作流；熟练模型选型、LoRA 训练与调用、ControlNet 姿态 / 构图 / 线稿控制；精通提示词工程、负面提示词优化，保障角色五官、服饰、画风一致性，保证镜头之间画面连贯，解决 AI 生成画面闪烁、人物变形等问题，产出适配后期的视频素材。</p><ul class="skill-tags"><li>GPT</li><li>LibTV</li><li>ComfyUI</li><li>海螺 AI</li><li>即梦 AI</li><li>AI 视频生成</li><li>LoRA 配置</li><li>ControlNet</li><li>提示词工程</li><li>角色一致性控制</li></ul></article>
       </div>
     </div>
   </section>

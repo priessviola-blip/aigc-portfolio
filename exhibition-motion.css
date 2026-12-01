@@ -1,0 +1,128 @@
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+
+  html:has(> body.exhibition) { scroll-behavior: smooth; }
+
+  ::view-transition {
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse 68% 60% at 67% 46%, rgb(185 205 224 / 34%), transparent 86%),
+      var(--paper);
+  }
+  ::view-transition-group(root) { animation-duration: 550ms; }
+  ::view-transition-old(root) {
+    mix-blend-mode: normal;
+    animation: gallery-leave-page 340ms ease-out both;
+  }
+  ::view-transition-new(root) {
+    mix-blend-mode: normal;
+    animation: gallery-enter-page 550ms cubic-bezier(.22, .7, .28, 1) both;
+  }
+
+  @keyframes gallery-leave-page {
+    0% { opacity: 1; transform: none; }
+    53% { opacity: .72; }
+    to { opacity: 0; transform: translateY(-4px); }
+  }
+
+  @keyframes gallery-enter-page {
+    0% { opacity: 0; transform: translateY(9px); }
+    24% { opacity: .5; }
+    to { opacity: 1; transform: none; }
+  }
+
+  .exhibition::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 11;
+    pointer-events: none;
+    background: radial-gradient(ellipse 54% 45% at 72% 32%, rgb(185 205 224 / 18%), transparent 98%);
+    animation: gallery-page-mist 520ms ease-out both;
+  }
+
+  .exhibition :is(.works-intro, .about-hero h1, .contact-intro-block, main > header) {
+    animation: gallery-arrive 450ms var(--gallery-ease) both;
+  }
+
+  .exhibition :is(.work-index, .about-portrait, .about-hero .about-lead, .contact-wechat) {
+    animation: gallery-arrive 450ms var(--gallery-ease) 75ms both;
+  }
+
+  .exhibition :is(.slide-stage, .long-gallery > :first-child img, .video-player) {
+    animation: gallery-media-arrive 420ms ease-out 100ms both;
+  }
+
+  @keyframes gallery-media-arrive {
+    from { opacity: .78; }
+    to { opacity: 1; }
+  }
+
+  .exhibition :is(.video-collection-viewer, .asset-viewer)[open] {
+    animation: gallery-arrive 340ms var(--gallery-ease) both;
+  }
+
+  @keyframes gallery-page-mist {
+    from { opacity: .75; transform: translateY(5px); }
+    to { opacity: 0; transform: none; }
+  }
+
+  @keyframes gallery-arrive {
+    from { opacity: .66; transform: translateY(9px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .exhibition.has-ink-pointer, .exhibition.has-ink-pointer :is(a, button, summary) {
+    cursor: none;
+  }
+
+  .ink-mist, .ink-pointer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 30;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .ink-mist {
+    width: clamp(155px, 18vw, 262px);
+    aspect-ratio: 1;
+    mix-blend-mode: multiply;
+    background:
+      radial-gradient(ellipse 48% 36% at 46% 47%, rgb(114 160 197 / 19%) 0%, transparent 98%),
+      radial-gradient(ellipse 33% 39% at 63% 55%, rgb(185 205 224 / 24%) 0%, transparent 98%);
+  }
+
+  .ink-pointer {
+    display: grid;
+    place-items: center;
+    width: 17px;
+    height: 17px;
+    border: 1px solid rgb(24 56 92 / 67%);
+    border-radius: 50%;
+    color: var(--navy);
+    font: 700 8px/1 var(--sans);
+    letter-spacing: .045em;
+    transition: width .18s var(--gallery-ease), height .18s var(--gallery-ease), background-color .18s ease, border-color .18s ease;
+  }
+
+  .has-ink-pointer .ink-pointer { opacity: 1; }
+  .ink-pointer span { opacity: 0; }
+  .ink-pointer[data-state="link"] {
+    width: 24px;
+    height: 24px;
+    border-color: var(--porcelain);
+    background: rgb(247 245 239 / 68%);
+  }
+  .ink-pointer[data-state="work"] {
+    width: 37px;
+    height: 37px;
+    border-color: var(--navy);
+    background: var(--navy);
+    color: white;
+  }
+  .ink-pointer[data-state="work"] span { opacity: 1; }
+}

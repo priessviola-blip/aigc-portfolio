@@ -1,0 +1,62 @@
+:root {
+  --gallery-content: 1440px;
+  --gallery-gap: clamp(16px, 2.25vw, 34px);
+  --gallery-space: clamp(40px, 6vw, 92px);
+  --gallery-ease: cubic-bezier(.22, .7, .28, 1);
+  --gallery-line: rgb(24 56 92 / 17%);
+  --gallery-quiet: #536578;
+  --gallery-haze: rgb(185 205 224 / 22%);
+}
+
+.exhibition, .exhibition *, .exhibition *::before, .exhibition *::after {
+  box-sizing: border-box;
+}
+
+.exhibition {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 16px/1.75 var(--sans);
+}
+
+:where(.exhibition) a { color: var(--navy); }
+:where(.exhibition) :is(button, select) { font: inherit; }
+.exhibition :focus-visible { outline: 2px solid var(--porcelain); outline-offset: 4px; }
+.exhibition :is([id="work-tabs"],[id="contact-section"],[id="profile"],[id="experience"],[id="skills"]) {
+  scroll-margin-top: calc(var(--nav-height) + 18px);
+}
+
+.gallery-shell {
+  width: min(calc(100% - 2 * var(--gutter)), var(--gallery-content));
+  margin-inline: auto;
+}
+
+.gallery-kicker {
+  margin: 0;
+  color: var(--gallery-quiet);
+  font: 600 .76rem/1.5 var(--sans);
+  letter-spacing: .18em;
+}
+
+.gallery-title {
+  margin: 0;
+  color: var(--navy);
+  font: 600 clamp(3.15rem, 7.5vw, 7.2rem)/1.06 var(--serif);
+  letter-spacing: -.035em;
+}
+
+.gallery-text-link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  color: var(--navy);
+  text-decoration: underline;
+  text-underline-offset: 7px;
+  text-decoration-color: var(--gallery-line);
+  transition: text-decoration-color .2s ease, color .2s ease;
+}
+
+.gallery-text-link:hover {
+  color: var(--porcelain);
+  text-decoration-color: currentColor;
+}
