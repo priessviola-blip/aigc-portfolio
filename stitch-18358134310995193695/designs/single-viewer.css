@@ -1,10 +1,161 @@
+.single-viewer-page {
+  display: grid;
+  grid-template-rows: auto auto minmax(100px, 1fr);
+  gap: clamp(8px, 1.3dvh, 14px);
+  width: min(1000px, calc(100% - 32px));
+  height: 100vh;
+  height: 100dvh;
+  margin: 0 auto;
+  padding-block: clamp(8px, 2dvh, 20px);
+}
 
-.single-viewer{--viewer-ratio:1.7777777778;--viewer-offset:250px;position:relative;width:100%;margin-inline:auto}
-.slide-stage{position:relative;display:block;width:100%;height:auto;min-height:0;aspect-ratio:var(--viewer-ratio);overflow:hidden;background:transparent}
-.slide-stage .page-art{width:100%;height:100%;margin:0;aspect-ratio:var(--viewer-ratio)}
-.slide-stage .ratio-art img{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:var(--image-position,center);padding:0;transform:scale(1.006)}
-.slide-stage .type-art img{transform:none;filter:contrast(1.02)}
-.viewer-arrow{position:absolute;z-index:2;top:var(--arrow-top,50%);transform:translateY(-50%);display:grid;place-items:center;width:38px;height:56px;border:1px solid #ffffff42;border-radius:8px;background:#122d46c9;color:#fff;font-size:30px;cursor:pointer;backdrop-filter:blur(6px)}
-#previous{left:10px}#next{right:10px}.viewer-arrow:hover{background:#122d46}.viewer-arrow:disabled{opacity:.25;cursor:default}
-.viewer-toolbar{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:18px}.viewer-toolbar select{max-width:70%;font:inherit;padding:5px;background:white;color:var(--navy);border:1px solid var(--line)}.viewer-error{text-align:center}
-@media(max-width:600px){.single-viewer{--viewer-offset:250px;width:100%;padding:0}.viewer-arrow{width:30px;height:46px;font-size:24px}#previous{left:6px}#next{right:6px}.viewer-toolbar{gap:8px;padding-inline:10px}}
+.single-viewer-page .project-back {
+  position: static;
+  padding: 4px 0 8px;
+  font-size: 14px;
+}
+
+.single-viewer-page header {
+  padding: 0;
+}
+
+.single-viewer-page header p {
+  font-size: 14px;
+}
+
+.single-viewer-page h1 {
+  margin: 3px 0 0;
+  font-size: clamp(22px, 3.5vw, 40px);
+  line-height: 1.2;
+}
+
+.single-viewer {
+  container-type: size;
+  min-width: 0;
+  --toolbar-height: 36px;
+  --toolbar-gap: 10px;
+}
+
+.slide-frame {
+  /* Reserve room for the toolbar before fitting the artwork to the screen. */
+  --fit-height: min(720px, calc(100cqh - var(--toolbar-height) - var(--toolbar-gap)));
+  position: relative;
+  width: min(100%, calc(var(--fit-height) * var(--viewer-ratio)));
+  aspect-ratio: var(--viewer-ratio);
+  margin-inline: auto;
+}
+
+.slide-stage,
+.slide-stage .page-art {
+  width: 100%;
+  height: 100%;
+}
+
+.slide-stage {
+  position: relative;
+  overflow: hidden;
+}
+
+.slide-stage .ratio-art img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--image-position, center);
+  transform: scale(1.006);
+}
+
+.slide-stage .type-art img {
+  transform: none;
+  filter: contrast(1.02);
+}
+
+.viewer-arrow {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 52px;
+  border: 1px solid #ffffff42;
+  border-radius: 8px;
+  background: #122d46c9;
+  color: white;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+#previous { left: 8px; }
+#next { right: 8px; }
+.viewer-arrow:hover { background: #122d46; }
+
+.viewer-arrow:disabled {
+  opacity: .25;
+  cursor: default;
+}
+
+.viewer-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: var(--toolbar-height);
+  margin-top: var(--toolbar-gap);
+  font-size: 14px;
+}
+
+.viewer-toolbar select {
+  min-width: 0;
+  max-width: 65%;
+  height: 100%;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  background: white;
+  color: var(--navy);
+  font: inherit;
+}
+
+.viewer-error {
+  position: absolute;
+  inset: auto 0 0;
+  margin: 0;
+  padding: 6px;
+  background: var(--paper);
+  text-align: center;
+  font-size: 14px;
+}
+
+@media (max-width: 600px), (max-height: 480px) {
+  .viewer-arrow {
+    width: 30px;
+    height: 44px;
+    font-size: 24px;
+  }
+
+  #previous { left: 6px; }
+  #next { right: 6px; }
+}
+
+@media (max-width: 600px) {
+  .single-viewer-page {
+    width: calc(100% - 24px);
+  }
+}
+
+@media (max-height: 480px) {
+  .single-viewer-page header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 12px;
+  }
+
+  .single-viewer-page h1 {
+    margin: 0;
+    font-size: 24px;
+  }
+}
