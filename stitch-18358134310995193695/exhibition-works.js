@@ -11,10 +11,8 @@
   const media = matchMedia('(prefers-reduced-motion: no-preference)');
   const canAnimate = () => media.matches && typeof grid.animate === 'function';
   const ease = 'cubic-bezier(.22, .7, .28, 1)';
-  const rhythm = [[7, 5], [4, 4, 4], [5, 7]];
   const designOrder = categoryOrder('design');
   const videoOrder = categoryOrder('video');
-  const lines = new Map();
   const seen = new WeakSet();
   const entering = new Set();
   let leaving;
@@ -45,34 +43,6 @@
     return match(kind);
   }
 
-  function arrangeRows(visible) {
-    for (let i = 0, row = 0; i < visible.length; row++) {
-      const remaining = visible.length - i;
-      let spans = rhythm[row % rhythm.length];
-      if (remaining === 1) spans = [visible.length === 1 ? 12 : 8];
-      if (remaining === 2 && spans.length === 3) spans = [6, 6];
-      const portraitRow = remaining >= 3 && visible.slice(i, i + 3)
-        .every(card => card.hasAttribute('data-portrait-cover'));
-      if (portraitRow || (remaining === 3 && row > 0)) spans = [4, 4, 4];
-      for (const span of spans) {
-        const card = visible[i++];
-        card.style.setProperty('--work-span', span);
-        card.toggleAttribute('data-work-pair', spans.length === 2);
-      }
-    }
-    grid.dataset.count = visible.length;
-  }
-
-  function updateLines() {
-    for (const [row, line] of lines) {
-      if (row.hidden) continue;
-      const active = row.querySelector('[aria-pressed="true"]');
-      if (!active) continue;
-      line.style.transform =
-        'translate3d(' + active.offsetLeft + 'px,' + (row.clientHeight - 2) + 'px,0) scaleX(' + active.offsetWidth + ')';
-    }
-  }
-
   function updateControls(kind, category) {
     for (const button of tabs) {
       button.setAttribute('aria-pressed', String(button.dataset.kind === kind));
@@ -83,7 +53,6 @@
         button.setAttribute('aria-pressed', String(!row.hidden && button.dataset.category === category));
       }
     }
-    updateLines();
   }
 
   function reveal(element, delay) {
@@ -115,7 +84,7 @@
     // Keep the original nodes and their existing video, download and project listeners.
     grid.append(...arranged.map(card => card.element), ...cards.filter(card => !ordered.has(card)).map(card => card.element));
     for (const { element } of cards) element.hidden = !showing.has(element);
-    arrangeRows(visible);
+    grid.dataset.count = visible.length;
     status.textContent = visible.length ? '共 ' + visible.length + ' 件作品' : '这个分类暂未展示作品。';
     observer?.disconnect();
     let stagger = 0;
@@ -153,21 +122,6 @@
     leaving.finished.then(commit, () => {});
   }
 
-  for (const row of [primary, ...groups]) {
-    const line = document.createElement('span');
-    line.className = 'gallery-indicator';
-    line.setAttribute('aria-hidden', 'true');
-    row.append(line);
-    row.classList.add('has-gallery-indicator');
-    lines.set(row, line);
-  }
-  if ('ResizeObserver' in window) {
-    const resize = new ResizeObserver(updateLines);
-    for (const row of lines.keys()) resize.observe(row);
-  } else {
-    window.addEventListener('resize', updateLines, { passive: true });
-  }
-  document.fonts?.ready.then(updateLines);
   for (const button of tabs) button.addEventListener('click', () => choose(button.dataset.kind));
   for (const row of groups) {
     for (const button of row.querySelectorAll('[data-category]')) {

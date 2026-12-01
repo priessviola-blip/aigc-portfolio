@@ -56,7 +56,7 @@
 .about-actions { display: flex; gap: 8px 26px; flex-wrap: wrap; margin-top: 18px; }
 
 .about-section { padding-block: var(--gallery-space); border-top: 1px solid var(--gallery-line); }
-.about-section .section-heading {
+#skills .section-heading {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
@@ -65,46 +65,45 @@
   margin-bottom: clamp(25px, 4.4vw, 58px);
 }
 
-.section-heading h2 {
+#skills .section-heading h2 {
   margin: 6px 0 0;
   color: var(--navy);
   font: 600 clamp(2.05rem, 4.4vw, 4.25rem)/1.15 var(--serif);
 }
-.section-heading > p { max-width: 26em; margin: 0 0 .25em; color: var(--gallery-quiet); }
+#skills .section-heading > p { max-width: 26em; margin: 0 0 .25em; color: var(--gallery-quiet); }
 
-.work-experience {
-  display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
-  gap: clamp(25px, 5.5vw, 84px);
-  align-items: start;
-}
-.experience-card, .education-summary { min-width: 0; border-top: 1px solid var(--gallery-line); padding-top: 21px; }
-.work-experience .date {
-  margin: 0 0 10px;
-  color: var(--gallery-quiet);
-  font-size: .875rem;
-  font-variant-numeric: tabular-nums;
-}
-.work-experience h3, .skill h3 {
+/* Restore the experience section from the pre-gallery layout. */
+#experience { --blue: var(--navy); font:16px/1.75 system-ui,"Microsoft YaHei",sans-serif; max-width:1360px; margin-inline:auto; padding-inline:clamp(20px,5vw,72px); padding-block:clamp(48px,8vw,112px); border-top: 0; }
+#experience :is(h2, h3, p, ul) { margin:0; }
+#experience :is(h2, h3) { font-family:var(--serif); line-height:1.22; font-weight:600; }
+#experience h2 { font-size:clamp(34px,5vw,72px); }
+#experience h3 { font-size:clamp(20px,2vw,27px); }
+#experience .experience-card { padding:clamp(20px,3.5vw,42px); border:1px solid var(--line); border-radius:12px; background:#ffffff; }
+#experience .experience-card p { margin-top:12px; color:var(--muted); }
+#experience .experience-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:26px; justify-content:center; }
+#experience .section-heading { max-width:650px; margin-inline:auto; text-align:center; margin-bottom:clamp(24px,5vw,58px); }
+#experience .section-heading p { margin-top:12px; color:var(--muted); }
+#experience .experience-card .date { margin:0 0 10px; color:var(--blue); font-size:14px; }
+#experience .work-experience { max-width:1060px; margin-inline:auto; }
+#experience .work-experience .experience-card { border-top:3px solid var(--blue); }
+#experience .experience-role { font-size:19px; }
+#experience .work-details { margin:24px 0 0; padding-left:22px; display:grid; gap:18px; }
+#experience .work-details li::marker { color:var(--blue); }
+#experience .work-details strong { color:var(--blue); }
+#experience .work-details p { margin-top:4px; }
+#experience .education-summary { margin-top:26px; padding:24px 0; border-bottom:1px solid var(--line); }
+#experience .education-summary h3 { font-size:20px; margin-bottom:10px; }
+#experience .education-summary p { color:var(--muted); }
+#experience .education-summary .date { font-size:14px; margin-top:4px; }
+#experience .experience-actions a { display:inline-flex; min-height:44px; align-items:center; padding:6px 20px; border:1px solid var(--blue); border-radius:4px; color:var(--blue); text-decoration:none; }
+#experience .experience-actions a:first-child { background:var(--blue); color:#fff; }
+#experience .experience-actions a:hover { box-shadow:0 0 0 2px #315b8d32; }
+
+.skill h3 {
   margin: 0;
   color: var(--navy);
   font: 600 clamp(1.24rem, 2.25vw, 2rem)/1.36 var(--serif);
 }
-.experience-card p, .education-summary p { margin: 10px 0 0; color: var(--gallery-quiet); }
-.education-summary .date { margin-top: 5px; }
-.experience-card .experience-role { color: var(--navy); }
-.work-details {
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 21px 25px;
-  margin: 28px 0 0;
-  padding: 0;
-}
-.work-details li { border-top: 1px solid var(--gallery-line); padding-top: 12px; }
-.work-details strong { color: var(--navy); }
-.work-details p { margin-top: 5px; font-size: .94rem; }
-.experience-actions { margin-top: 25px; }
 
 .skills-section {
   background: radial-gradient(ellipse 65% 90% at 100% 5%, var(--gallery-haze), transparent 94%);
@@ -146,7 +145,7 @@
 .skill-tags li + li::before { content: "·"; margin-right: 9px; color: var(--bronze); }
 
 @media (max-width: 767px) {
-  .about-hero, .work-experience { grid-template-columns: minmax(0, 1fr); }
+  .about-hero { grid-template-columns: minmax(0, 1fr); }
   .about-portrait { width: min(75%, 22rem); }
   .about-hero h1 { font-size: clamp(2.6rem, 8.6vw, 4.4rem); }
   .skill { grid-template-columns: 1.9rem minmax(0, 1fr); }
@@ -154,6 +153,5 @@
 }
 
 @media (max-width: 490px) {
-  .work-details { grid-template-columns: minmax(0, 1fr); }
   .skill-tags li + li::before { margin-right: 5px; }
 }

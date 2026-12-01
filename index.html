@@ -108,7 +108,6 @@ button { font: inherit; }
 .dragon canvas, .dragon .back { opacity: 0; }
 .dragon.is-live canvas { opacity: 1; }
 .dragon.is-live img { opacity: 0; }
-@media (hover: hover) { .hero:hover .dragon:not(.is-live) .back { opacity: 1; } }
 
 @media (max-width: 1023px) {
   .stage { gap: 18px; }
@@ -157,7 +156,7 @@ button { font: inherit; }
   .dragon canvas, .dragon img { transition: none; }
 }
 </style>
-<link rel="stylesheet" href="./exhibition-motion.css?v=20261201-gallery">
+<link rel="stylesheet" href="./exhibition-motion.css?v=20261201-restore">
 <script>
   // The browser can cancel snapshots if motion settings or the viewport change.
   for (const name of ['pageswap', 'pagereveal']) {
@@ -175,9 +174,9 @@ button { font: inherit; }
     <button class="menu-toggle" type="button" aria-controls="home-menu" aria-expanded="false">菜单</button>
     <ul id="home-menu">
       <li><a href="./index.html" aria-current="page">首页</a></li>
-      <li><a href="./stitch-18358134310995193695/portfolio-desktop.html?v=20261201-gallery">作品</a></li>
-      <li><a href="./stitch-18358134310995193695/about.html?v=20261201-gallery">关于我</a></li>
-      <li><a class="contact" href="./stitch-18358134310995193695/portfolio-desktop.html?v=20261201-gallery#contact-section">联系我</a></li>
+      <li><a href="./stitch-18358134310995193695/portfolio-desktop.html?v=20261201-restore">作品</a></li>
+      <li><a href="./stitch-18358134310995193695/about.html?v=20261201-restore">关于我</a></li>
+      <li><a class="contact" href="./stitch-18358134310995193695/portfolio-desktop.html?v=20261201-restore#contact-section">联系我</a></li>
     </ul>
   </nav>
 </header>
@@ -195,8 +194,8 @@ button { font: inherit; }
         <p class="hero-summary">探索人工智能与视觉艺术的融合，让创意从概念走向真实的视觉表达。</p>
         <div class="hero-controls">
           <div class="hero-actions">
-            <a class="action action--primary portfolio-entry" href="./stitch-18358134310995193695/portfolio-desktop.html?v=20261201-gallery">探索我的作品</a>
-            <a class="action action--secondary" href="./stitch-18358134310995193695/about.html?v=20261201-gallery">了解我</a>
+            <a class="action action--primary portfolio-entry" href="./stitch-18358134310995193695/portfolio-desktop.html?v=20261201-restore">探索我的作品</a>
+            <a class="action action--secondary" href="./stitch-18358134310995193695/about.html?v=20261201-restore">了解我</a>
           </div>
           <ul class="domain-list" aria-label="专业领域">
             <li>AI影视制作</li><li>AI视频创作</li><li>3D动画</li><li>品牌视觉</li><li>IP设计</li>
@@ -206,7 +205,7 @@ button { font: inherit; }
       <div class="dragon-scene">
         <div class="dragon-ring" aria-hidden="true"></div>
         <div class="dragon" id="dragon">
-    <img class="front" id="front" crossorigin="anonymous" src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261004_073040_d706a5ff-b2fc-4330-923c-b16405025697.png" alt="一条盘旋的白瓷中国龙。移动指针可显出青花纹样与金色纹路。">
+    <img class="front" id="front" crossorigin="anonymous" src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261004_073040_d706a5ff-b2fc-4330-923c-b16405025697.png" alt="一条盘旋的白瓷中国龙。">
     <img class="back" id="back" crossorigin="anonymous" alt="" src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261004_073023_751a55cc-be81-4346-9f91-3c00987f54ef.png">
     <canvas id="reveal" aria-hidden="true"></canvas>
   </div>
@@ -400,14 +399,14 @@ uniform sampler2D uMask, uFront, uBack; varying vec2 vUv;
 
   let cloud;
   let reveal;
-  let rect;
   let centerX, centerY, side;
   let aim = [0.5, 0.5];
   let brush = [0.5, 0.5];
-  let hasPointer = false;
-  // The full entrance replaces the automatic preview stroke; pointer painting is unchanged.
+  // The full entrance replaces the automatic porcelain preview.
   const fullEntrance = document.documentElement.dataset.homeEntrance === 'full';
   let intro = reduceMotion || fullEntrance ? 1 : 0;
+  let previewFinished = intro === 1;
+  let settleTime = 0;
 
   function drawCloud(time) {
     const { gl, pass } = cloud;
@@ -458,7 +457,7 @@ uniform sampler2D uMask, uFront, uBack; varying vec2 vUv;
 
   function resize() {
     const r = hero.getBoundingClientRect();
-    rect = dragon.getBoundingClientRect();
+    const rect = dragon.getBoundingClientRect();
     const scale = Math.min(devicePixelRatio, 1.5) * 0.75;
     washCanvas.width = r.width * scale;
     washCanvas.height = r.height * scale;
@@ -473,23 +472,15 @@ uniform sampler2D uMask, uFront, uBack; varying vec2 vUv;
 
   window.addEventListener('resize', resize);
   if ('ResizeObserver' in window) new ResizeObserver(resize).observe(hero);
-  window.addEventListener('pointermove', event => {
-    rect = dragon.getBoundingClientRect();
-    const uv = [(event.clientX - rect.left) / rect.width, 1 - (event.clientY - rect.top) / rect.height];
-    if (!hasPointer) {
-      brush = uv.slice();
-      hasPointer = true;
-      intro = 1;
-    }
-    aim = uv;
-  }, { passive: true });
 
   let last = performance.now();
   let framePending = false;
   let heroVisible = true;
 
+  const needsFrame = () => (cloud && !reduceMotion) || (reveal && !previewFinished);
+
   function scheduleFrame() {
-    if (framePending || !heroVisible || (!(cloud && !reduceMotion) && !reveal)) return;
+    if (framePending || !heroVisible || !needsFrame()) return;
     last = performance.now();
     framePending = true;
     requestAnimationFrame(frame);
@@ -503,12 +494,15 @@ uniform sampler2D uMask, uFront, uBack; varying vec2 vUv;
     const time = now / 1000;
 
     if (cloud && !reduceMotion) drawCloud(time);
-    if (reveal) {
+    if (reveal && !previewFinished) {
       if (intro < 1) {
+        const starting = intro === 0;
         intro = Math.min(1, intro + dt / 1.6);
         const y = 0.9 - intro * 0.8;
         aim = [0.53 + Math.sin(y * 9.5 + 1.2) * 0.13, y];
-        if (!hasPointer && intro <= dt) brush = aim.slice();
+        if (starting) brush = aim.slice();
+      } else {
+        settleTime += dt;
       }
 
       const from = brush.slice();
@@ -518,10 +512,18 @@ uniform sampler2D uMask, uFront, uBack; varying vec2 vUv;
       const moved = Math.hypot(brush[0] - from[0], brush[1] - from[1]);
       const strength = Math.min(1, moved * 90) * TRAIL.strength;
       step(from, brush, strength, Math.min(elapsed, 1) * 60, time);
+      if (settleTime >= 2.5) {
+        // Finish on the unpatterned white dragon and stop updating its canvas.
+        const { gl, read } = reveal;
+        gl.bindFramebuffer(gl.FRAMEBUFFER, read.buffer);
+        gl.clearColor(0, 0, 0, 1);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        previewFinished = true;
+      }
       drawDragon();
     }
 
-    if ((cloud && !reduceMotion) || reveal) {
+    if (needsFrame()) {
       last = now;
       framePending = true;
       requestAnimationFrame(frame);
@@ -535,7 +537,7 @@ uniform sampler2D uMask, uFront, uBack; varying vec2 vUv;
   revealCanvas.addEventListener('webglcontextlost', () => {
     reveal = undefined;
     dragon.classList.remove('is-live');
-    console.warn('Dragon WebGL context lost. Using CSS hover fallback.');
+    console.warn('Dragon WebGL context lost. Using the original still image.');
   });
 
   try {
@@ -563,7 +565,7 @@ uniform sampler2D uMask, uFront, uBack; varying vec2 vUv;
       scheduleFrame();
     } catch (error) {
       reveal = undefined;
-      console.warn('Dragon reveal initialization failed. Using CSS hover fallback.', error);
+      console.warn('Dragon reveal initialization failed. Using the original still image.', error);
     }
   }
 
