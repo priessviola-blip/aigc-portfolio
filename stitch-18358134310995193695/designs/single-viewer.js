@@ -8,9 +8,17 @@ const heading = document.querySelector('#slide-title');
 const error = document.querySelector('#viewer-error');
 const requested = Number(new URLSearchParams(location.search).get('image'));
 let current = Number.isInteger(requested) ? requested : 0;
+function positionArrows() {
+  const bounds = stage.getBoundingClientRect();
+  const top = Math.max(30, Math.min(bounds.height - 30, innerHeight / 2 - bounds.top));
+  stage.parentElement.style.setProperty('--arrow-top', top + 'px');
+}
+addEventListener('scroll', positionArrows, {passive:true});
+addEventListener('resize', positionArrows);
 function showSlide(value) {
   current = Math.max(0, Math.min(slides.length - 1, value));
   const slide = slides[current];
+  stage.parentElement.style.setProperty('--viewer-ratio', String(slide.ratio || 16/9));
   stage.innerHTML = slide.html;
   const image = stage.querySelector('img');
   image.loading = 'eager';
@@ -28,6 +36,7 @@ function showSlide(value) {
   const url = new URL(location.href);
   url.searchParams.set('image', String(current));
   history.replaceState(null, '', url);
+  positionArrows();
 }
 previous.addEventListener('click', () => showSlide(current - 1));
 next.addEventListener('click', () => showSlide(current + 1));
