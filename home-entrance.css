@@ -1,0 +1,274 @@
+/* These styles apply only while the homepage entrance is mounted. */
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  :root[data-home-entrance] {
+    --home-entrance-ready: 1;
+    --entrance-play: paused;
+    --entrance-pace: 1;
+    --entrance-duration: calc(4.38s * var(--entrance-pace));
+    --entrance-ease: cubic-bezier(.22, .66, .26, 1);
+    --entrance-dragon-blur: 4px;
+  }
+
+  :root[data-home-entrance-playing] {
+    --entrance-play: running;
+  }
+
+  [data-home-entrance="short"] .stage {
+    animation: home-entrance-return .48s ease-out both var(--entrance-play);
+  }
+
+  @keyframes home-entrance-return {
+    from { opacity: .76; }
+  }
+
+  /* Pale mist drifts behind the existing scene, on the original paper color. */
+  [data-home-entrance="full"] :is(.wash, .floral) {
+    animation: home-entrance-soft-focus calc(1.1s * var(--entrance-pace)) ease-out both var(--entrance-play);
+  }
+
+  @keyframes home-entrance-soft-focus {
+    from { filter: blur(2.5px); }
+  }
+
+  .home-entrance-mist {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    overflow: hidden;
+    pointer-events: none;
+    animation: home-entrance-clear var(--entrance-duration) linear both var(--entrance-play);
+  }
+
+  .home-entrance-mist::before,
+  .home-entrance-mist::after {
+    content: "";
+    position: absolute;
+    width: 93%;
+    height: 76%;
+    animation-duration: var(--entrance-duration);
+    animation-timing-function: ease-in-out;
+    animation-fill-mode: both;
+    animation-play-state: var(--entrance-play);
+  }
+
+  .home-entrance-mist::before {
+    top: -9%;
+    left: -30%;
+    background:
+      radial-gradient(ellipse 47% 29% at 52% 46%, rgb(172 199 225 / 46%), transparent 96%),
+      radial-gradient(ellipse 34% 26% at 36% 63%, rgb(200 220 237 / 62%), transparent 96%),
+      radial-gradient(ellipse 22% 20% at 74% 53%, rgb(226 236 246 / 62%), transparent 96%);
+    animation-name: home-entrance-mist-left;
+  }
+
+  .home-entrance-mist::after {
+    bottom: -15%;
+    right: -32%;
+    background:
+      radial-gradient(ellipse 42% 34% at 45% 53%, rgb(173 202 227 / 42%), transparent 96%),
+      radial-gradient(ellipse 31% 23% at 65% 31%, rgb(201 220 236 / 66%), transparent 96%),
+      radial-gradient(ellipse 23% 17% at 26% 46%, rgb(231 240 248 / 72%), transparent 96%);
+    animation-name: home-entrance-mist-right;
+  }
+
+  @keyframes home-entrance-mist-left {
+    from { opacity: 0; transform: translate3d(-22%, 1%, 0); }
+    24% { opacity: .90; }
+    68% { opacity: .46; }
+    to { opacity: 0; transform: translate3d(23%, 5%, 0); }
+  }
+
+  @keyframes home-entrance-mist-right {
+    from { opacity: 0; transform: translate3d(23%, 3%, 0); }
+    29% { opacity: .82; }
+    70% { opacity: .49; }
+    to { opacity: 0; transform: translate3d(-24%, -8%, 0); }
+  }
+
+  @keyframes home-entrance-clear {
+    0%, 81% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+
+  /* The traced vector follows the original circle and dissolves into it. */
+  [data-home-entrance="full"] .dragon-ring {
+    animation: home-entrance-ring-settle calc(.72s * var(--entrance-pace)) ease-out
+      calc(1.42s * var(--entrance-pace)) both var(--entrance-play);
+  }
+
+  [data-home-entrance="full"] .dragon-ring::before,
+  [data-home-entrance="full"] .dragon-ring::after {
+    animation: home-entrance-appear calc(.60s * var(--entrance-pace)) ease-out
+      calc(1.54s * var(--entrance-pace)) both var(--entrance-play);
+  }
+
+  .home-entrance-vector {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+    animation: home-entrance-vector-fade calc(.58s * var(--entrance-pace)) ease-in-out
+      calc(1.49s * var(--entrance-pace)) both var(--entrance-play);
+  }
+
+  .home-entrance-vector circle {
+    fill: none;
+    stroke-linecap: round;
+    animation-duration: calc(1.23s * var(--entrance-pace));
+    animation-delay: calc(.44s * var(--entrance-pace));
+    animation-timing-function: cubic-bezier(.46, .05, .23, 1);
+    animation-fill-mode: both;
+    animation-play-state: var(--entrance-play);
+  }
+
+  .home-entrance-trace {
+    stroke: rgb(102 145 180 / 64%);
+    stroke-width: .23;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation-name: home-entrance-draw;
+  }
+
+  .home-entrance-glint {
+    stroke: rgb(188 156 94 / 62%);
+    stroke-width: .29;
+    stroke-dasharray: .08 .92;
+    animation-name: home-entrance-glint;
+  }
+
+  @keyframes home-entrance-draw {
+    to { stroke-dashoffset: 0; }
+  }
+
+  @keyframes home-entrance-glint {
+    from { stroke-dashoffset: .08; opacity: 0; }
+    22%, 66% { opacity: .65; }
+    to { stroke-dashoffset: -.92; opacity: 0; }
+  }
+
+  @keyframes home-entrance-ring-settle {
+    from { border-color: transparent; box-shadow: none; }
+  }
+
+  @keyframes home-entrance-vector-fade {
+    to { opacity: 0; }
+  }
+
+  @keyframes home-entrance-appear {
+    from { opacity: 0; }
+  }
+
+  /* Transform the existing pixels without changing the WebGL container bounds. */
+  [data-home-entrance="full"] .dragon,
+  [data-home-entrance="full"] .dragon > :is(img, canvas) {
+    animation-duration: calc(1.18s * var(--entrance-pace));
+    animation-delay: calc(1.39s * var(--entrance-pace));
+    animation-timing-function: var(--entrance-ease);
+    animation-fill-mode: both;
+    animation-play-state: var(--entrance-play);
+  }
+
+  [data-home-entrance="full"] .dragon {
+    animation-name: home-entrance-dragon-appear;
+  }
+
+  [data-home-entrance="full"] .dragon > :is(img, canvas) {
+    animation-name: home-entrance-dragon-focus;
+  }
+
+  @keyframes home-entrance-dragon-appear {
+    from { opacity: .09; }
+  }
+
+  @keyframes home-entrance-dragon-focus {
+    from { transform: translate3d(0, 13px, 0) scale(.969); filter: blur(var(--entrance-dragon-blur)); }
+  }
+
+  [data-home-entrance="full"] .hero-copy :is(.eyebrow, .headline span, .hero-subtitle, .hero-position, .hero-summary, .domain-list) {
+    --line-duration: calc(.65s * var(--entrance-pace));
+    --line-delay: calc(var(--reveal-at) * var(--entrance-pace));
+    animation: home-entrance-copy var(--line-duration) var(--entrance-ease) var(--line-delay) both var(--entrance-play);
+  }
+
+  [data-home-entrance="full"] .hero-copy .eyebrow { --reveal-at: 2.17s; }
+  [data-home-entrance="full"] .hero-copy .headline span:first-child { --reveal-at: 2.35s; }
+  [data-home-entrance="full"] .hero-copy .headline span:last-child { --reveal-at: 2.53s; }
+  [data-home-entrance="full"] .hero-copy .hero-subtitle { --reveal-at: 2.71s; }
+  [data-home-entrance="full"] .hero-copy .hero-position { --reveal-at: 2.87s; }
+  [data-home-entrance="full"] .hero-copy .hero-summary { --reveal-at: 3.02s; }
+  [data-home-entrance="full"] .hero-copy .domain-list { --reveal-at: 3.10s; }
+
+  @keyframes home-entrance-copy {
+    from { opacity: 0; transform: translateY(9px); clip-path: inset(-.4em -.6em 65% -.6em); }
+    to { opacity: 1; transform: none; clip-path: inset(-.4em -.6em -.4em -.6em); }
+  }
+
+  /* The highlight is clipped to the actual heading glyphs and runs once. */
+  @supports (background-clip: text) or (-webkit-background-clip: text) {
+    [data-home-entrance="full"] .hero-copy .headline span {
+      --title-ink: var(--navy);
+      color: transparent;
+      background-image:
+        linear-gradient(104deg, transparent 43%, rgb(205 171 105 / 62%) 50%, transparent 57%),
+        linear-gradient(var(--title-ink), var(--title-ink));
+      background-repeat: no-repeat;
+      background-size: 265% 100%, 100% 100%;
+      background-position: 100% 50%, 0 50%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      animation:
+        home-entrance-copy var(--line-duration) var(--entrance-ease) var(--line-delay) both var(--entrance-play),
+        home-entrance-gold calc(.94s * var(--entrance-pace)) ease-in-out
+          calc(2.91s * var(--entrance-pace)) both var(--entrance-play);
+    }
+
+    [data-home-entrance="full"] .hero-copy .headline span + span {
+      --title-ink: var(--porcelain);
+    }
+
+    @keyframes home-entrance-gold {
+      to { background-position: 0 50%, 0 50%; }
+    }
+  }
+
+  /* Real links remain present and clickable throughout the entrance. */
+  [data-home-entrance="full"] .hero-actions .action {
+    animation: home-entrance-action calc(.59s * var(--entrance-pace)) var(--entrance-ease)
+      calc(var(--reveal-at) * var(--entrance-pace)) both var(--entrance-play);
+  }
+
+  [data-home-entrance="full"] .hero-actions .action--primary { --reveal-at: 3.25s; }
+  [data-home-entrance="full"] .hero-actions .action--secondary { --reveal-at: 3.36s; }
+
+  @keyframes home-entrance-action {
+    from { opacity: .16; translate: 0 8px; }
+  }
+
+  [data-home-entrance="full"] .nav :is(.signature, .menu-toggle, li) {
+    animation: home-entrance-nav calc(.48s * var(--entrance-pace)) var(--entrance-ease)
+      calc(var(--reveal-at) * var(--entrance-pace)) both var(--entrance-play);
+  }
+
+  [data-home-entrance="full"] .nav .signature { --reveal-at: 3.49s; }
+  [data-home-entrance="full"] .nav .menu-toggle, [data-home-entrance="full"] .nav li:first-child { --reveal-at: 3.57s; }
+  [data-home-entrance="full"] .nav li:nth-child(2) { --reveal-at: 3.65s; }
+  [data-home-entrance="full"] .nav li:nth-child(3) { --reveal-at: 3.73s; }
+  [data-home-entrance="full"] .nav li:nth-child(4) { --reveal-at: 3.81s; }
+
+  @keyframes home-entrance-nav {
+    from { opacity: .24; translate: 0 -4px; }
+  }
+
+  @media (max-width: 767px) {
+    :root[data-home-entrance] {
+      --entrance-pace: .81;
+      --entrance-dragon-blur: 2.4px;
+    }
+
+    [data-home-entrance="full"] .wash {
+      animation: none;
+    }
+  }
+}

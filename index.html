@@ -5,6 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="李连凯的 AIGC 视觉创意作品集，展示 AI 短剧、视频创作、品牌与数字视觉设计。">
 <title>李连凯 · AIGC 视觉创意作品集</title>
+<script>
+(() => {
+  if (document.hidden || location.hash || !matchMedia('(prefers-reduced-motion: no-preference) and (forced-colors: none)').matches) return;
+  const root = document.documentElement;
+  let mode = 'short';
+  try {
+    if (!sessionStorage.getItem('aigc.homeEntrance.v1')) mode = 'full';
+  } catch {
+    // With no session storage, use the brief entrance.
+  }
+  root.dataset.homeEntrance = mode;
+  // Leave the original page visible if the entrance assets are unavailable.
+  setTimeout(() => {
+    if (!root.hasAttribute('data-home-entrance-playing')) delete root.dataset.homeEntrance;
+  }, 1500);
+})();
+</script>
+<link rel="stylesheet" href="./home-entrance.css">
+<script defer src="./home-entrance.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://d8j0ntlcm91z4.cloudfront.net" crossorigin>
@@ -377,7 +396,9 @@ uniform sampler2D uMask, uFront, uBack; varying vec2 vUv;
   let aim = [0.5, 0.5];
   let brush = [0.5, 0.5];
   let hasPointer = false;
-  let intro = reduceMotion ? 1 : 0;
+  // The full entrance replaces the automatic preview stroke; pointer painting is unchanged.
+  const fullEntrance = document.documentElement.dataset.homeEntrance === 'full';
+  let intro = reduceMotion || fullEntrance ? 1 : 0;
 
   function drawCloud(time) {
     const { gl, pass } = cloud;
