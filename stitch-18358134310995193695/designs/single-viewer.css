@@ -161,3 +161,84 @@
     font-size: 24px;
   }
 }
+
+/* Give the portrait artwork the height saved by sharing a row with the title. */
+.single-viewer-page.is-portrait {
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto minmax(100px, 1fr);
+  gap: 8px clamp(12px, 2vw, 24px);
+  padding-block: 8px;
+}
+
+.single-viewer-page.is-portrait .project-back {
+  display: flex;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  white-space: nowrap;
+}
+
+.single-viewer-page.is-portrait header {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 3px 10px;
+}
+
+.single-viewer-page.is-portrait h1 {
+  margin: 0;
+  font-size: clamp(20px, 2.5vw, 30px);
+  overflow-wrap: anywhere;
+}
+
+.is-portrait .single-viewer {
+  position: relative;
+  grid-column: 1 / -1;
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+  --toolbar-height: 34px;
+  --toolbar-gap: 6px;
+  --portrait-fit-height: calc(100cqh - var(--toolbar-height) - var(--toolbar-gap));
+}
+
+.is-portrait .slide-frame {
+  --fit-height: var(--portrait-fit-height);
+}
+
+@media (max-width: 600px) {
+  /* The controls share a row below the art so it can use the full width. */
+  .is-portrait .single-viewer {
+    display: grid;
+    grid-template-columns: var(--arrow-width) minmax(0, 1fr) var(--arrow-width);
+    grid-template-rows: auto var(--toolbar-height);
+    align-content: start;
+    align-items: center;
+    gap: var(--toolbar-gap) 6px;
+  }
+
+  .is-portrait .slide-frame {
+    display: contents;
+  }
+
+  .is-portrait .slide-stage {
+    grid-area: 1 / 1 / 2 / -1;
+    justify-self: center;
+    width: min(100%, calc(var(--portrait-fit-height) * var(--viewer-ratio)));
+  }
+
+  .is-portrait .viewer-arrow {
+    height: var(--toolbar-height);
+  }
+
+  .is-portrait #previous { grid-area: 2 / 1; }
+  .is-portrait #next { grid-area: 2 / 3; }
+
+  .is-portrait .viewer-toolbar {
+    grid-area: 2 / 2;
+    margin-top: 0;
+  }
+
+  .is-portrait .viewer-error {
+    inset: 8px 0 auto;
+  }
+}

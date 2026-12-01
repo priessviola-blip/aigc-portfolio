@@ -1,6 +1,7 @@
 const slides = JSON.parse(document.querySelector('#slide-data').textContent);
 const stage = document.querySelector('#slide-stage');
 const viewer = stage.closest('.single-viewer');
+const page = viewer.closest('.single-viewer-page');
 const previous = document.querySelector('#previous');
 const next = document.querySelector('#next');
 const selector = document.querySelector('#slide-select');
@@ -12,6 +13,7 @@ let current = Number.isInteger(requested) ? requested : 0;
 function showSlide(value) {
   current = Math.max(0, Math.min(slides.length - 1, value));
   const slide = slides[current];
+  page.classList.toggle('is-portrait', slide.vertical === true);
   viewer.style.setProperty('--viewer-ratio', String(slide.ratio || 16/9));
   stage.innerHTML = slide.html;
   const image = stage.querySelector('img');
