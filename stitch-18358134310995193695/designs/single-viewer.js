@@ -27,26 +27,36 @@ function showSlide(value) {
   document.title = slide.title + ' | 李连凯作品集';
   selector.value = String(current);
   counter.textContent = (current + 1) + ' / ' + slides.length;
-  previous.disabled = current === 0;
-  next.disabled = current === slides.length - 1;
+  previous.disabled = current === 0 && !page.dataset.previousCollection;
+  next.disabled = current === slides.length - 1 && !page.dataset.nextCollection;
   const url = new URL(location.href);
   url.searchParams.set('image', String(current));
   history.replaceState(null, '', url);
 }
-previous.addEventListener('click', () => showSlide(current - 1));
-next.addEventListener('click', () => showSlide(current + 1));
+function showAdjacentSlide(direction) {
+  const index = current + direction;
+  if (index < 0 && page.dataset.previousCollection) {
+    location.assign(page.dataset.previousCollection);
+  } else if (index >= slides.length && page.dataset.nextCollection) {
+    location.assign(page.dataset.nextCollection);
+  } else {
+    showSlide(index);
+  }
+}
+previous.addEventListener('click', () => showAdjacentSlide(-1));
+next.addEventListener('click', () => showAdjacentSlide(1));
 selector.addEventListener('change', () => showSlide(Number(selector.value)));
 document.addEventListener('keydown', event => {
   if (event.target instanceof Element && event.target.closest('select,input,textarea,button,a')) return;
   if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
     event.preventDefault();
-    showSlide(current + (event.key === 'ArrowRight' ? 1 : -1));
+    showAdjacentSlide(event.key === 'ArrowRight' ? 1 : -1);
   }
 });
 let touch;
 stage.addEventListener('touchstart', event => { touch = event.changedTouches[0].clientX; }, {passive:true});
 stage.addEventListener('touchend', event => {
   const delta = event.changedTouches[0].clientX - touch;
-  if (Math.abs(delta) > 50) showSlide(current + (delta < 0 ? 1 : -1));
+  if (Math.abs(delta) > 50) showAdjacentSlide(delta < 0 ? 1 : -1);
 }, {passive:true});
 showSlide(current);
