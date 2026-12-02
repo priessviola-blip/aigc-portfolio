@@ -130,3 +130,7 @@
   .work-project a:hover .work-cover { transform: none; }
   .work-project a:hover .work-media--trim .work-cover { transform: scale(1.04); }
 }
+
+/* Uploaded posters already contain their lettering and framing. */
+.work-media--artwork .work-cover { object-fit: contain; object-position: center; }
+.work-media--artwork .work-hover { padding: 9px 13px; }

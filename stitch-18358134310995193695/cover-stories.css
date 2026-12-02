@@ -91,52 +91,6 @@
   rotate: 180deg;
 }
 
-.cover-story--interaction {
-  --story-ink: #2d1c15;
-  --story-light: #fff6df;
-  --story-mid: #f3cc86;
-  --story-edge: #c89455;
-}
-
-.cover-story--interaction .cover-story-title {
-  letter-spacing: .13em;
-  font-weight: 700;
-}
-
-.cover-story--game-one {
-  --story-ink: #251a0f;
-  --story-light: #fff7d4;
-  --story-mid: #ebc769;
-  --story-edge: #977038;
-}
-
-.cover-story--game-one .cover-story-title {
-  font-family: "STXingkai", "STKaiti", "KaiTi", "Noto Serif SC", serif;
-  font-style: italic;
-  letter-spacing: .06em;
-}
-
-.cover-story--game-one .work-cover {
-  object-position: center 43%;
-}
-
-.cover-story--game-two {
-  --story-ink: #29153b;
-  --story-light: #fff6ff;
-  --story-mid: #ffd1ca;
-  --story-edge: #fc7467;
-}
-
-.cover-story--game-two .cover-story-title {
-  font-family: "Microsoft YaHei", "PingFang SC", var(--sans);
-  font-weight: 900;
-  letter-spacing: .02em;
-}
-
-.cover-story--game-two .work-cover {
-  object-position: center 47%;
-}
-
 .cover-story .work-hover {
   z-index: 3;
   padding-block: 12px;
