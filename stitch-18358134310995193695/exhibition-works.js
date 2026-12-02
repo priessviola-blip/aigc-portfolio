@@ -1,5 +1,7 @@
 (() => {
   const grid = document.querySelector('.works-grid');
+  const returnParam = 'work-view';
+  const designs = new URL('./designs/', location.href);
   const status = document.getElementById('work-status');
   const primary = document.getElementById('gallery-filters');
   const tabs = Array.from(primary.querySelectorAll('[data-kind]'));
@@ -129,8 +131,64 @@
     }
   }
 
-  updateControls('all', 'all');
-  show('all', 'all', true, 110);
+  function validView(view) {
+    if (!view || !Number.isFinite(view.top) || view.top < 0) return false;
+    return tabs.some(button => button.dataset.kind === view.kind) &&
+      (view.category === 'all' || groups.some(row => row.dataset.tags === view.kind &&
+        Array.from(row.querySelectorAll('[data-category]')).some(button => button.dataset.category === view.category)));
+  }
+
+  function restoreView(view, render = true) {
+    if (render) {
+      selected = { kind: view.kind, category: view.category };
+      updateControls(selected.kind, selected.category);
+      show(selected.kind, selected.category, false);
+    }
+    const scrollToPosition = () => window.scrollTo({ top: view.top, behavior: 'instant' });
+    scrollToPosition();
+    requestAnimationFrame(scrollToPosition);
+  }
+
+  function rememberView() {
+    const view = { ...selected, top: window.scrollY };
+    history.replaceState({ ...history.state, workView: view }, '');
+    return view;
+  }
+
+  grid.addEventListener('click', event => {
+    if (event.defaultPrevented || event.button !== 0 ||
+        event.ctrlKey || event.metaKey || event.shiftKey || event.altKey ||
+        !(event.target instanceof Element)) return;
+    const link = event.target.closest('[data-work^="design "] > a[href]');
+    if (!link || (link.target && link.target !== '_self')) return;
+    const detail = new URL(link.href);
+    if (detail.origin !== designs.origin || !detail.pathname.startsWith(designs.pathname)) return;
+
+    const view = rememberView();
+    detail.searchParams.set(returnParam, [view.kind, view.category, view.top].join(','));
+    event.preventDefault();
+    location.assign(detail.href);
+  });
+
+  const url = new URL(location.href);
+  const returnValue = url.searchParams.get(returnParam);
+  const navigation = performance.getEntriesByType('navigation')[0];
+  const [kind, category, top] = returnValue?.split(',') || [];
+  const view = returnValue ? { kind, category, top: Number(top) }
+    : navigation?.type === 'back_forward' ? history.state?.workView : null;
+  if (returnValue) {
+    url.searchParams.delete(returnParam);
+    history.replaceState(history.state, '', url);
+  }
+  if (validView(view)) restoreView(view);
+  else {
+    updateControls('all', 'all');
+    show('all', 'all', true, 110);
+  }
+
+  window.addEventListener('pageshow', event => {
+    if (event.persisted && validView(history.state?.workView)) restoreView(history.state.workView, false);
+  });
 
   function settleFilter() {
     ++revision;
@@ -143,5 +201,8 @@
   }
 
   media.addEventListener('change', settleFilter);
-  window.addEventListener('pagehide', settleFilter);
+  window.addEventListener('pagehide', () => {
+    settleFilter();
+    if (history.state?.workView) rememberView();
+  });
 })();

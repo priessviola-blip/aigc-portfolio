@@ -35,13 +35,17 @@ function showSlide(value) {
 }
 function showAdjacentSlide(direction) {
   const index = current + direction;
-  if (index < 0 && page.dataset.previousCollection) {
-    location.assign(page.dataset.previousCollection);
-  } else if (index >= slides.length && page.dataset.nextCollection) {
-    location.assign(page.dataset.nextCollection);
-  } else {
+  const collection = index < 0 ? page.dataset.previousCollection
+    : index >= slides.length ? page.dataset.nextCollection : null;
+  if (!collection) {
     showSlide(index);
+    return;
   }
+
+  const target = new URL(collection, location.href);
+  const view = new URLSearchParams(location.search).get('work-view');
+  if (view) target.searchParams.set('work-view', view);
+  location.assign(target.href);
 }
 previous.addEventListener('click', () => showAdjacentSlide(-1));
 next.addEventListener('click', () => showAdjacentSlide(1));

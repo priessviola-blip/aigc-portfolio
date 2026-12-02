@@ -25,6 +25,17 @@
    event.preventDefault();trigger=link;open(match[1]);
   });
  });
+ const isBackdrop=event=>{
+  if(event.target!==viewer)return false;
+  const {left,right,top,bottom}=viewer.getBoundingClientRect();
+  return event.clientX<left||event.clientX>=right||event.clientY<top||event.clientY>=bottom;
+ };
+ let pressedBackdrop=false;
+ viewer.addEventListener('pointerdown',event=>{pressedBackdrop=event.button===0&&isBackdrop(event);});
+ viewer.addEventListener('click',event=>{
+  if(pressedBackdrop&&isBackdrop(event))viewer.close();
+  pressedBackdrop=false;
+ });
  viewer.querySelector('.video-collection-close').addEventListener('click',()=>viewer.close());
  viewer.addEventListener('close',()=>{dispose?.();dispose=null;panel.innerHTML='';document.body.classList.remove('video-collection-open','viewer-open');trigger?.focus({preventScroll:true});});
 })();
