@@ -7,11 +7,15 @@
  document.body.append(viewer);const panel=viewer.querySelector('.video-collection-content');let dispose,trigger;
  const open=folder=>{
   if(!content[folder])return;
+  const scrollTop=viewer.open?viewer.scrollTop:0;
+  const focusedArrow=panel.contains(document.activeElement)&&document.activeElement.closest(".video-arrow");
   dispose?.();panel.innerHTML=content[folder];panel.dataset.videoId=folder;panel.onVideoNavigate=open;
   const back=panel.querySelector('main > a');back.textContent='← 返回作品集';back.addEventListener('click',e=>{e.preventDefault();viewer.close();});
   if(!viewer.open)viewer.showModal();
-  document.body.classList.add('video-collection-open');viewer.scrollTop=0;
+  document.body.classList.add('video-collection-open');
   dispose=window.initializeVideoProject(panel);
+  viewer.scrollTop=scrollTop;
+  if(focusedArrow)panel.querySelector('#'+focusedArrow.id)?.focus({preventScroll:true});
  };
  document.querySelectorAll('[data-work^="video "] > a').forEach(link=>{
   link.addEventListener('click',event=>{
