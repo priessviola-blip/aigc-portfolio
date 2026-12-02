@@ -1,0 +1,120 @@
+/* Figure typography remains centered while the film still can be reframed independently. */
+.work-media[data-cover-product] {
+  container-type: inline-size;
+  --product-title-top: #fff8e8;
+  --product-title-bottom: #f1c87f;
+  --product-ornament: #fee5b7;
+  --product-title-style: var(--serif);
+}
+
+.work-media[data-cover-product]::before {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at center, rgb(14 11 20 / 54%) 0%, rgb(15 13 21 / 27%) 38%, transparent 80%),
+    linear-gradient(180deg, rgb(10 13 22 / 13%), transparent 29%, transparent 68%, rgb(10 13 22 / 18%));
+}
+
+.work-media[data-cover-product] .work-cover {
+  object-position: 50% var(--product-frame-position, 45%);
+}
+
+.work-media[data-cover-product] .product-cover-title {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  left: 50%;
+  max-width: 84%;
+  margin: 0;
+  transform: translate(-50%, -50%) var(--product-title-angle, rotate(0));
+  color: var(--product-title-top);
+  font: 700 clamp(23px, 10.9cqi, 61px)/1.16 var(--product-title-style);
+  letter-spacing: var(--product-title-spacing, .075em);
+  text-indent: var(--product-title-spacing, .075em);
+  text-align: center;
+  white-space: nowrap;
+  filter: drop-shadow(0 2px 4px rgb(27 15 20 / 88%));
+  pointer-events: none;
+}
+@supports (background-clip: text) {
+  .work-media[data-cover-product] .product-cover-title {
+    background: linear-gradient(168deg, var(--product-title-top) 20%, var(--product-title-bottom) 86%);
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+.work-media[data-cover-product] .product-cover-title::before,
+.work-media[data-cover-product] .product-cover-title::after {
+  position: absolute;
+  top: 52%;
+  width: clamp(10px, 6cqi, 29px);
+  height: 1px;
+  content: "";
+  background: linear-gradient(90deg, transparent, var(--product-ornament));
+  opacity: .82;
+}
+.work-media[data-cover-product] .product-cover-title::before { right: calc(100% + 10px); }
+.work-media[data-cover-product] .product-cover-title::after { left: calc(100% + 10px); rotate: 180deg; }
+
+.work-media[data-cover-product] .work-hover-title { display: none; }
+.work-media[data-cover-product] .work-hover { padding: 9px 13px; }
+
+.work-media[data-cover-product="05"] {
+  --product-frame-position: 49%;
+  --product-title-style: "KaiTi", "STKaiti", var(--serif);
+  --product-title-top: #fffbd0;
+  --product-title-bottom: #ffd064;
+  --product-title-angle: rotate(-3deg);
+  --product-ornament: #fbe695;
+}
+.work-media[data-cover-product="02"] {
+  --product-frame-position: 42%;
+  --product-title-top: #fff9ef;
+  --product-title-bottom: #ffc6d1;
+  --product-title-spacing: .13em;
+  --product-ornament: #fbd8f3;
+}
+.work-media[data-cover-product="06"] {
+  --product-frame-position: 40%;
+  --product-title-style: "KaiTi", "STKaiti", var(--serif);
+  --product-title-top: #fcfae0;
+  --product-title-bottom: #d2e5bf;
+  --product-ornament: #e0d4aa;
+}
+.work-media[data-cover-product="04"] {
+  --product-frame-position: 38%;
+  --product-title-style: var(--sans);
+  --product-title-top: #faf8ff;
+  --product-title-bottom: #c6b6ff;
+  --product-title-spacing: .22em;
+  --product-ornament: #e3d4ff;
+}
+.work-media[data-cover-product="03"] {
+  --product-frame-position: 54%;
+  --product-title-style: "KaiTi", "STKaiti", var(--serif);
+  --product-title-top: #fff5dc;
+  --product-title-bottom: #ffb862;
+  --product-title-spacing: .15em;
+  --product-title-angle: rotate(-2deg);
+  --product-ornament: #ffdbac;
+}
+.work-media[data-cover-product="07"] {
+  --product-frame-position: 53%;
+  --product-title-style: var(--sans);
+  --product-title-top: #fff7dd;
+  --product-title-bottom: #ffd287;
+  --product-title-spacing: .04em;
+  --product-ornament: #ffe8bc;
+}
+
+@media (forced-colors: active) {
+  .work-media[data-cover-product] .product-cover-title {
+    background: none;
+    color: CanvasText;
+    filter: none;
+  }
+}

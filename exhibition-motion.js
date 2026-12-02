@@ -22,4 +22,25 @@
       if (target.getBoundingClientRect().top >= innerHeight - 24) observer.observe(target);
     }
   }
+
+  const gallery = document.querySelector('main > .long-gallery');
+  if (gallery) {
+    const controls = document.createElement('nav');
+    controls.className = 'long-gallery-nav';
+    controls.setAttribute('aria-label', '长图快速浏览');
+    const buttons = [
+      ['↑', '返回顶部', () => 0],
+      ['↓', '直达底部', () => document.scrollingElement.scrollHeight],
+    ];
+    for (const [symbol, label, position] of buttons) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = symbol;
+      button.title = label;
+      button.setAttribute('aria-label', label);
+      button.addEventListener('click', () => window.scrollTo({ top: position(), behavior: 'instant' }));
+      controls.append(button);
+    }
+    document.body.append(controls);
+  }
 })();

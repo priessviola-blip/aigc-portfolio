@@ -11,5 +11,8 @@
   const navigation = performance.getEntriesByType('navigation')[0];
   const continuingVisit = navigation &&
     ['reload', 'back_forward'].includes(navigation.type);
-  if (!fromThisSite && !continuingVisit) location.replace(home.href);
+  if (!fromThisSite && !continuingVisit) {
+    if (location.hash === '#contact-section') home.hash = location.hash;
+    location.replace(home.href);
+  }
 })();

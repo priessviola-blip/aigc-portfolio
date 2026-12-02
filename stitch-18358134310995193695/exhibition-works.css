@@ -36,6 +36,23 @@
   transition: transform 560ms var(--gallery-ease);
 }
 .work-cover.title-cover { object-position: center bottom; }
+/* These two posters place the original lettering at the top of the frame. */
+.work-project > a[href*="/project-23/"] .work-cover {
+  object-position: center 8%;
+  transform-origin: center top;
+}
+.work-project > a[href*="/project-25/"] .work-cover {
+  object-position: center top;
+  transform-origin: right top;
+}
+.work-project > a:is([href*="/project-23/"], [href*="/project-25/"]) .work-hover {
+  display: flex;
+  justify-content: flex-end;
+  padding: 18px clamp(12px, 2vw, 20px) 10px;
+}
+.work-project > a:is([href*="/project-23/"], [href*="/project-25/"]) .work-hover-title {
+  display: none;
+}
 .work-media--trim .work-cover {
   position: absolute;
   inset: 0;
@@ -112,121 +129,4 @@
   .work-cover, .work-media::after, .work-hover { transition: none; }
   .work-project a:hover .work-cover { transform: none; }
   .work-project a:hover .work-media--trim .work-cover { transform: scale(1.04); }
-}
-
-.contact-section {
-  display: grid;
-  align-items: center;
-  min-height: calc(100svh - var(--nav-height));
-  background: radial-gradient(ellipse 58% 99% at 100% 37%, var(--gallery-haze), transparent 94%);
-  border-top: 1px solid var(--gallery-line);
-}
-
-.contact-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(28px, 6vw, 96px);
-  padding-block: var(--gallery-space);
-}
-
-.contact-intro-block .gallery-kicker { margin-bottom: 9px; }
-.contact-title { font-size: clamp(2.85rem, 6.2vw, 6.1rem); }
-.contact-intro { margin: 16px 0 26px; max-width: 37em; color: var(--gallery-quiet); }
-
-.contact-details {
-  counter-reset: contact-method;
-  margin: 0;
-  border-bottom: 1px solid var(--gallery-line);
-}
-
-.contact-details > div {
-  counter-increment: contact-method;
-  display: grid;
-  grid-template-columns: 1.6rem minmax(65px, 5.15rem) minmax(0, 1fr);
-  align-items: center;
-  gap: 9px;
-  min-height: 59px;
-  padding: 7px 0;
-  border-top: 1px solid var(--gallery-line);
-  transition: background-color .2s ease;
-}
-.contact-details > div:hover { background-color: rgb(185 205 224 / 17%); }
-.contact-details > div::before {
-  content: counter(contact-method, decimal-leading-zero);
-  color: var(--porcelain);
-  font: 600 .94rem/1 var(--latin);
-}
-
-.contact-details dt {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  color: var(--navy);
-  font-size: .86rem;
-  white-space: nowrap;
-}
-.contact-details dt svg {
-  display: block;
-  width: 20px;
-  height: 20px;
-  flex: none;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.55;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.contact-details dt .icon-accent { stroke: #9f8154; }
-
-.contact-details dd {
-  min-width: 0;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  column-gap: 10px;
-  margin: 0;
-  color: var(--navy);
-  font-size: clamp(.94rem, 1.25vw, 1.13rem);
-  overflow-wrap: anywhere;
-}
-.contact-details a { text-decoration-color: transparent; text-underline-offset: 4px; }
-.contact-details a:hover { text-decoration-color: currentColor; }
-
-.contact-details .copy-contact {
-  min-height: 36px;
-  padding: 3px 9px;
-  border: 1px solid var(--gallery-line);
-  background: transparent;
-  color: var(--navy);
-  font-size: .81rem;
-  cursor: pointer;
-  white-space: nowrap;
-}
-.contact-details .copy-contact:hover { border-color: var(--porcelain); color: var(--porcelain); }
-.contact-resume { margin: 14px 0 0; }
-
-.contact-wechat {
-  display: grid;
-  align-items: center;
-  justify-items: center;
-  gap: 14px;
-  margin: 0;
-  min-width: 0;
-  padding: clamp(26px, 5vw, 64px) clamp(16px, 3vw, 48px);
-  border: 1px solid var(--gallery-line);
-  text-align: center;
-}
-.contact-wechat img { display: block; width: min(100%, 268px); height: auto; }
-.contact-wechat figcaption { color: var(--navy); font-size: .91rem; }
-
-@media (max-width: 800px) {
-  .contact-grid { grid-template-columns: minmax(0, 1fr); }
-  .contact-wechat { justify-self: start; width: min(100%, 28rem); }
-}
-@media (max-width: 440px) {
-  .contact-details > div { grid-template-columns: 1.2rem 3.7rem minmax(0, 1fr); gap: 6px; }
-  .contact-details dt { gap: 4px; }
-  .contact-details dt svg { width: 17px; height: 17px; }
 }

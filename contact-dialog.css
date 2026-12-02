@@ -1,0 +1,136 @@
+.contact-dialog {
+  box-sizing: border-box;
+  width: min(880px, calc(100% - 28px));
+  max-width: none;
+  max-height: calc(100dvh - 28px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid rgb(24 56 92 / 24%);
+  border-radius: 12px;
+  background: radial-gradient(ellipse at 100% 5%, #e6eef5, transparent 66%), var(--paper);
+  color: var(--navy);
+  box-shadow: 0 26px 90px rgb(0 0 0 / 44%);
+  overflow: hidden;
+}
+
+.contact-dialog *, .contact-dialog *::before, .contact-dialog *::after { box-sizing: border-box; }
+.contact-dialog::backdrop { background: rgb(0 0 0 / 79%); }
+body.contact-dialog-open { overflow: hidden; }
+
+.contact-dialog-panel {
+  max-height: calc(100dvh - 30px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: clamp(62px, 7vw, 76px) clamp(18px, 4vw, 50px) clamp(24px, 4vw, 46px);
+}
+.contact-dialog-close {
+  position: absolute;
+  z-index: 1;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--navy);
+  cursor: pointer;
+}
+.contact-dialog-close svg { width: 20px; height: 20px; }
+
+.contact-dialog-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(22px, 4vw, 48px);
+}
+.contact-dialog-kicker {
+  margin: 0 0 6px;
+  color: var(--muted);
+  font: 600 .73rem/1.5 var(--sans);
+  letter-spacing: .16em;
+}
+.contact-dialog-heading {
+  margin: 0;
+  font: 600 clamp(2.25rem, 5vw, 3.85rem)/1.12 var(--serif);
+}
+.contact-dialog-intro { margin: 10px 0 20px; color: var(--muted); font-size: .9rem; line-height: 1.65; }
+.contact-dialog-details { margin: 0; border-top: 1px solid var(--line); }
+.contact-dialog-row {
+  position: relative;
+  min-height: 64px;
+  padding: 9px 0 9px 52px;
+  border-bottom: 1px solid var(--line);
+}
+.contact-dialog-row dt { color: var(--muted); font-size: .76rem; line-height: 1.5; }
+.contact-dialog-icon {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  border: 1px solid rgb(71 126 174 / 21%);
+  background: linear-gradient(150deg, #f1f6fa, #dbe7f1);
+  color: var(--navy);
+}
+.contact-dialog-icon svg { display: block; width: 23px; height: 23px; }
+.contact-dialog-row dd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  column-gap: 8px;
+  margin: 0;
+  font-size: .94rem;
+  overflow-wrap: anywhere;
+}
+.contact-dialog-row a, .contact-dialog-resume { color: var(--navy); text-decoration: none; }
+.contact-dialog-row a:hover, .contact-dialog-resume:hover { text-decoration: underline; text-underline-offset: 4px; }
+.contact-dialog .copy-contact {
+  flex: none;
+  min-height: 32px;
+  padding: 3px 9px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--navy);
+  font-size: .8rem;
+  cursor: pointer;
+}
+.contact-dialog :is(.contact-dialog-close, .copy-contact):hover { background: var(--surface); border-color: var(--porcelain); }
+.contact-dialog-resume { display: inline-flex; min-height: 44px; align-items: center; margin-top: 8px; font-size: .9rem; }
+
+.contact-dialog-qr {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  min-width: 0;
+  margin: 0;
+  padding: clamp(15px, 2.5vw, 27px);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgb(255 255 255 / 38%);
+  text-align: center;
+}
+.contact-dialog-qr img { display: block; width: min(100%, 224px); height: auto; }
+.contact-dialog-qr figcaption { font-size: .88rem; }
+
+@media (max-width: 640px) {
+  .contact-dialog-layout { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .contact-dialog-qr { width: min(100%, 250px); justify-self: center; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .contact-dialog[open] { animation: contact-panel-arrive .24s ease-out both; }
+  @keyframes contact-panel-arrive {
+    from { opacity: .6; transform: translateY(8px) scale(.985); }
+    to { opacity: 1; transform: none; }
+  }
+}

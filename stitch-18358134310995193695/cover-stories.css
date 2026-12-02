@@ -1,0 +1,147 @@
+/* Keep the lettering in the usable center of each original 16:9 card. */
+.cover-story {
+  container-type: inline-size;
+  --story-ink: #171516;
+  --story-light: #fff4db;
+  --story-mid: #e8c387;
+  --story-edge: #b88245;
+  --story-size: clamp(17px, 10.4cqi, 62px);
+}
+
+.cover-story::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at center, rgb(13 9 15 / 43%), transparent 68%),
+    linear-gradient(0deg, rgb(12 11 18 / 40%), transparent 47%, rgb(12 11 18 / 12%));
+  pointer-events: none;
+}
+
+.cover-story-title {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding-inline: 6%;
+  color: var(--story-light);
+  font: 800 var(--story-size)/1.08 "STKaiti", "KaiTi", "Noto Serif SC", serif;
+  letter-spacing: .055em;
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.cover-story-title > span:not(.cover-story-episode) {
+  text-shadow: 0 1px 0 var(--story-edge), 0 3px 2px rgb(0 0 0 / 55%), 0 6px 14px var(--story-ink);
+}
+
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .cover-story-title > span:not(.cover-story-episode) {
+    background: linear-gradient(180deg, var(--story-light) 18%, var(--story-mid) 67%, var(--story-edge) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: none;
+    filter: drop-shadow(0 1px 0 var(--story-edge))
+            drop-shadow(0 2px 2px var(--story-ink))
+            drop-shadow(0 5px 9px var(--story-ink));
+  }
+}
+
+.cover-story--tide {
+  --story-ink: #071826;
+  --story-light: #fffbef;
+  --story-mid: #efdcc7;
+  --story-edge: #bc9e82;
+  --story-size: clamp(17px, 10.2cqi, 62px);
+}
+
+.cover-story--tide .cover-story-title {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 700;
+  letter-spacing: -.03em;
+}
+
+.cover-story-episode {
+  position: absolute;
+  top: calc(50% + 7.4cqi);
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: .65em;
+  translate: -50%;
+  color: #fff3db;
+  font: 650 clamp(9px, 2.8cqi, 15px)/1.2 var(--sans);
+  letter-spacing: .18em;
+  text-shadow: 0 1px 2px #17222f, 0 2px 6px #06111c;
+}
+
+.cover-story-episode::before,
+.cover-story-episode::after {
+  content: "";
+  width: 1.7em;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #eed6b2 85%);
+}
+
+.cover-story-episode::after {
+  rotate: 180deg;
+}
+
+.cover-story--interaction {
+  --story-ink: #2d1c15;
+  --story-light: #fff6df;
+  --story-mid: #f3cc86;
+  --story-edge: #c89455;
+}
+
+.cover-story--interaction .cover-story-title {
+  letter-spacing: .13em;
+  font-weight: 700;
+}
+
+.cover-story--game-one {
+  --story-ink: #251a0f;
+  --story-light: #fff7d4;
+  --story-mid: #ebc769;
+  --story-edge: #977038;
+}
+
+.cover-story--game-one .cover-story-title {
+  font-family: "STXingkai", "STKaiti", "KaiTi", "Noto Serif SC", serif;
+  font-style: italic;
+  letter-spacing: .06em;
+}
+
+.cover-story--game-one .work-cover {
+  object-position: center 43%;
+}
+
+.cover-story--game-two {
+  --story-ink: #29153b;
+  --story-light: #fff6ff;
+  --story-mid: #ffd1ca;
+  --story-edge: #fc7467;
+}
+
+.cover-story--game-two .cover-story-title {
+  font-family: "Microsoft YaHei", "PingFang SC", var(--sans);
+  font-weight: 900;
+  letter-spacing: .02em;
+}
+
+.cover-story--game-two .work-cover {
+  object-position: center 47%;
+}
+
+.cover-story .work-hover {
+  z-index: 3;
+  padding-block: 12px;
+}
+
+.cover-story .work-hover-title {
+  display: none;
+}
