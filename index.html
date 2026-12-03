@@ -221,7 +221,9 @@ button { font: inherit; }
 <script>
 (() => {
   const TRAIL = { radius: 0.105, strength: 1.0, dissipation: 0.966, momentum: 9, fluidity: 1.7, simSize: 256 };
-  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+  let reduceMotion = motionPreference.matches;
+  const porcelainPeriod = 11;
   const vertex = `
 attribute vec2 aPos; varying vec2 vUv;
   void main() { vUv = aPos * 0.5 + 0.5; gl_Position = vec4(aPos, 0.0, 1.0); }
@@ -291,12 +293,32 @@ uniform sampler2D uPrev; uniform vec2 uA, uB, uTexel;
   }
 `;
   const displayShader = `
-uniform sampler2D uMask, uFront, uBack; varying vec2 vUv;
+uniform sampler2D uMask, uFront, uBack;
+  uniform float uPorcelainPhase, uPreview; varying vec2 vUv;
   void main() {
-    float m = texture2D(uMask, vUv).r;
-    float n = fbm(vUv * 11.0);
-    m = smoothstep(0.1, 0.55, m + (n - 0.5) * 0.55 * smoothstep(0.0, 0.3, m));
-    gl_FragColor = mix(texture2D(uFront, vUv), texture2D(uBack, vUv), m);
+    vec4 plain = texture2D(uFront, vUv);
+    vec4 decorated = texture2D(uBack, vUv);
+    vec3 plainColor = plain.rgb / max(plain.a, 0.001);
+    vec3 decoratedColor = decorated.rgb / max(decorated.a, 0.001);
+
+    // Use the extra blue pigment from the existing porcelain texture.
+    float extraBlue = (decoratedColor.b - decoratedColor.r) - (plainColor.b - plainColor.r);
+    float pigment = smoothstep(0.035, 0.18, extraBlue);
+    pigment *= smoothstep(0.78, 0.98, min(plain.a, decorated.a));
+
+    float breath = 0.5 - 0.5 * cos(uPorcelainPhase);
+    float drift = 0.8 + 0.2 * cos(uPorcelainPhase - vUv.y * 4.0);
+    float amount = mix(0.045, 0.50, breath * drift);
+
+    if (uPreview > 0.5) {
+      float m = texture2D(uMask, vUv).r;
+      float n = fbm(vUv * 11.0);
+      m = smoothstep(0.1, 0.55, m + (n - 0.5) * 0.55 * smoothstep(0.0, 0.3, m));
+      amount = max(amount, m);
+    }
+
+    // Keep the white dragon's alpha and its original silhouette.
+    gl_FragColor = vec4(mix(plain.rgb, decoratedColor * plain.a, pigment * amount), plain.a);
   }
 `;
 
@@ -410,6 +432,8 @@ uniform sampler2D uMask, uFront, uBack; varying vec2 vUv;
   let intro = reduceMotion || fullEntrance ? 1 : 0;
   let previewFinished = intro === 1;
   let settleTime = 0;
+  let porcelainTime = 0;
+  let lastDragonPaint = -Infinity;
 
   function drawCloud(time) {
     const { gl, pass } = cloud;
@@ -455,6 +479,9 @@ uniform sampler2D uMask, uFront, uBack; varying vec2 vUv;
     sample(gl, 0, read.mask, u.uMask);
     sample(gl, 1, frontTexture, u.uFront);
     sample(gl, 2, backTexture, u.uBack);
+    const phase = reduceMotion ? Math.PI / 2 : porcelainTime / porcelainPeriod * 2 * Math.PI;
+    gl.uniform1f(u.uPorcelainPhase, phase);
+    gl.uniform1f(u.uPreview, previewFinished ? 0 : 1);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   }
 
@@ -480,7 +507,7 @@ uniform sampler2D uMask, uFront, uBack; varying vec2 vUv;
   let framePending = false;
   let heroVisible = true;
 
-  const needsFrame = () => (cloud && !reduceMotion) || (reveal && !previewFinished);
+  const needsFrame = () => !reduceMotion && (cloud || reveal);
 
   function scheduleFrame() {
     if (framePending || !heroVisible || !needsFrame()) return;
@@ -491,13 +518,14 @@ uniform sampler2D uMask, uFront, uBack; varying vec2 vUv;
 
   function frame(now) {
     framePending = false;
-    if (!heroVisible) return;
+    if (!heroVisible || !needsFrame()) return;
     const elapsed = (now - last) / 1000;
     const dt = Math.min(0.05, elapsed);
     const time = now / 1000;
 
-    if (cloud && !reduceMotion) drawCloud(time);
-    if (reveal && !previewFinished) {
+    if (cloud) drawCloud(time);
+    const previewActive = reveal && !previewFinished;
+    if (previewActive) {
       if (intro < 1) {
         const starting = intro === 0;
         intro = Math.min(1, intro + dt / 1.6);
@@ -515,15 +543,15 @@ uniform sampler2D uMask, uFront, uBack; varying vec2 vUv;
       const moved = Math.hypot(brush[0] - from[0], brush[1] - from[1]);
       const strength = Math.min(1, moved * 90) * TRAIL.strength;
       step(from, brush, strength, Math.min(elapsed, 1) * 60, time);
-      if (settleTime >= 2.5) {
-        // Finish on the unpatterned white dragon and stop updating its canvas.
-        const { gl, read } = reveal;
-        gl.bindFramebuffer(gl.FRAMEBUFFER, read.buffer);
-        gl.clearColor(0, 0, 0, 1);
-        gl.clear(gl.COLOR_BUFFER_BIT);
-        previewFinished = true;
+      if (settleTime >= 2.5) previewFinished = true;
+    }
+
+    if (reveal) {
+      porcelainTime = (porcelainTime + dt) % porcelainPeriod;
+      if (previewActive || now - lastDragonPaint >= 32) {
+        drawDragon();
+        lastDragonPaint = now;
       }
-      drawDragon();
     }
 
     if (needsFrame()) {
@@ -532,6 +560,17 @@ uniform sampler2D uMask, uFront, uBack; varying vec2 vUv;
       requestAnimationFrame(frame);
     }
   }
+
+  motionPreference.addEventListener('change', event => {
+    reduceMotion = event.matches;
+    if (reduceMotion) {
+      previewFinished = true;
+      if (cloud) drawCloud(12);
+      if (reveal) drawDragon();
+    } else {
+      scheduleFrame();
+    }
+  });
 
   washCanvas.addEventListener('webglcontextlost', () => {
     cloud = undefined;
@@ -556,7 +595,7 @@ uniform sampler2D uMask, uFront, uBack; varying vec2 vUv;
     try {
       const gl = context(revealCanvas);
       const simulation = program(gl, simulationShader, 'uPrev uA uB uTexel uStrength uRadius uDecay uFrames uFluid uTime');
-      const display = program(gl, displayShader, 'uMask uFront uBack');
+      const display = program(gl, displayShader, 'uMask uFront uBack uPorcelainPhase uPreview');
       await Promise.all([imageReady(front), imageReady(back)]);
       const frontTexture = upload(gl, front);
       const backTexture = upload(gl, back);
